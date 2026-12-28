@@ -1,5 +1,6 @@
 # Home Manager module: run headup as a systemd user service in the graphical session.
-self:
+# headupFor: builds headup from a package set (flake.nix).
+headupFor:
 {
   config,
   lib,
@@ -15,8 +16,8 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      defaultText = lib.literalExpression "headup.packages.\${system}.default";
+      default = headupFor pkgs;
+      defaultText = lib.literalMD "headup built from this configuration's `pkgs`";
       description = "The headup package to use.";
     };
 

@@ -773,3 +773,8 @@
   staged. Not run live.
 - Then `Calibration::check` rewritten as ordered early returns; `mean_and_p90` → `mean_and_spread` (two tests
   follow the rename, assertions unchanged). 149 pass, `nix flake check` passes; staged.
+
+## 2026-12-28 04:25 UTC
+
+- The Home Manager module's default package was the flake's own build (its own nixpkgs import), so overlays and pinned packages in the consumer's package set never reached its dependencies. It is now built from the `pkgs` the module receives; `packages.<system>` is unchanged. Checked: `nix flake check` passes; with plain nixpkgs the module default is the flake package's derivation, and a consumer overlay on one dependency changes it.
+- Version set to 0.5.3 for the release.

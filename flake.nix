@@ -16,10 +16,12 @@
         pkgs.pipewire
         pkgs.libnotify
       ];
-    in
-    {
-      packages = forAllSystems (pkgs: {
-        default = pkgs.rustPlatform.buildRustPackage {
+      # headup built from `pkgs`, so its dependencies come from that package
+      # set: this flake's own for `packages`, the user's for the Home Manager
+      # module, so their overlays and pinned packages reach it.
+      headupFor =
+        pkgs:
+        pkgs.rustPlatform.buildRustPackage {
           pname = "headup";
           version = (pkgs.lib.importTOML ./Cargo.toml).package.version;
           src = self;
@@ -35,6 +37,10 @@
             platforms = pkgs.lib.platforms.linux;
           };
         };
+    in
+    {
+      packages = forAllSystems (pkgs: {
+        default = headupFor pkgs;
       });
 
       # `nix flake check`: the package build (which runs the tests), Clippy with warnings denied,
@@ -94,7 +100,7 @@
         };
       });
 
-      homeManagerModules.default = import ./nix/hm-module.nix self;
+      homeManagerModules.default = import ./nix/hm-module.nix headupFor;
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt);
     };

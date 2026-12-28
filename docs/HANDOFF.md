@@ -1,8 +1,9 @@
 # HANDOFF
 
-Last updated: 2026-11-19 12:00 UTC
+Last updated: 2026-12-28 04:25 UTC
 
 ## Current state
+- **Module package from the consumer's `pkgs` (v0.5.3).** `headupFor pkgs` (flake.nix) builds the package; `packages.<system>` calls it with the flake's nixpkgs and the Home Manager module with the `pkgs` it receives, so the consumer's overlays and pins reach headup's dependencies.
 - headup works end to end on HUAWEI FreeClip 2 (firmware 7.0.0.526): calibration, reminders (tone 10 s, speech
   30 s and every 120 s, notification 60 s, tink on recovery), drift re-anchoring, pauses on any loss of tracking.
   Latest release: v0.5.1; v0.5.2 bumped (staged), waiting for push, green CI and the user's GitHub release. Live checks on 2026-11-15 passed (data/slouch_live*, data/stop_live*, data/hear_live*).
